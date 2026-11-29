@@ -2,10 +2,12 @@ import ctypes
 import os
 
 import rootwin
+rootwin.load()
 
 
 dir_name = os.path.split(__file__)[0]
 root_interface = rootwin.root_interface
+cpp_world = rootwin.cpp_world
 
 
 def load_boringssl():
