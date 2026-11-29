@@ -1,20 +1,30 @@
 # boringssl
-[rootwin](https://github.com/pyhacks/rootwin) is used to access boringssl from python strings containing C++ code.
+[rootwin](https://github.com/pyhacks/rootwin) is used to access boringssl from python.
 
 # Installation
 ```pip install boringssl```
 
 # Usage
-boringssl.root_interface.**ProcessLine**(code)
+boringssl.**cpp_world**
 
-You can find documentation about this function [here](https://github.com/pyhacks/rootwin#python-api)
+You can find documentation about this object [here](https://github.com/pyhacks/rootwin#python-api)
 
 # Example
 ```python
 import boringssl
+import rootwin
 
-boringssl.root_interface.ProcessLine(b"const SSL_METHOD *method = TLS_method();")
-boringssl.root_interface.ProcessLine(b"pyout << method << \"\\n\";")
+
+pssl_method = boringssl.cpp_world.TLS_method()
+ssl_method = pssl_method.dereference()
+pssl_protocol_method = ssl_method.method
+ssl_protocol_method = pssl_protocol_method.dereference()
+open_handshake = ssl_protocol_method.open_handshake.dereference()
+print(open_handshake.prototype)
+address = open_handshake.address_of()
+address = rootwin.reinterpret_cast["void*"](address)
+address = address.value
+print(address)
 ```
 
 # Version Info
